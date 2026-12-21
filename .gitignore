@@ -1,0 +1,11 @@
+data/
+*.csv
+*.pkl
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+figuras_*/
+!figuras_eda_idea2/
+resultados_modelos_avanzados/
+cifras_*.json
+eda_salida.txt

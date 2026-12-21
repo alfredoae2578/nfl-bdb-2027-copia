@@ -1,0 +1,15 @@
+[project]
+name = "nfl-bdb-2027"
+version = "1.0.0"
+description = "Consolidación de novatos y velocidad en partido con datos del NFL Big Data Bowl 2027"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib==3.11.2",
+    "numpy==2.5.3",
+    "pandas==3.0.6",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "seaborn==0.13.2",
+    "tabpfn==10.5.0",
+    "torch==2.16.0",
+]
