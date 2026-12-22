@@ -2,19 +2,31 @@
 
 Mi parte del proyecto final de Machine Learning del Equipo 7, Samsung Innovation Campus, con los datos del NFL Big Data Bowl 2027.
 
-## Preguntas
+## Modelo 1: consolidado
 
-- **Consolidación (clasificación).** Con datos de antes de la temporada, predecir si un novato jugará 100 o más jugadas de ofensiva o defensiva en la temporada regular de su año de novato.
-- **Velocidad en partido (regresión).** Con las pruebas del Combine, predecir la velocidad típica de un jugador en los partidos, en yardas por segundo.
+| Nombre del modelo | Regresión logística con 19 variables para predecir `consolidado` |
+|:---|:---|
+| **Problemática** | De los novatos que pasan por el Combine, la mitad no llega a 100 jugadas en su primera temporada. Antes de la semana 1, un equipo o un analista todavía no sabe quiénes van a tener un lugar en la rotación. Las pruebas físicas del Combine casi no lo anticipan: solo con ellas se acierta entre 56% y 61%. |
+| **Solución que plantea** | Calcular la probabilidad de que cada novato llegue a 100 jugadas, juntando lo que ya se sabe antes de la semana 1: en qué turno del Draft lo eligieron, su edad, su posición y cómo lo usó su equipo en la pretemporada. |
+| **Qué predice** | `consolidado`: 1 si el novato juega 100 jugadas o más de ofensiva o defensiva en la temporada regular de su primer año, y 0 si no. Un titular juega unas mil, así que 100 significa tener un lugar en la rotación. |
+| **Datos** | NFL Big Data Bowl 2027: 337 novatos de 2023 y 2024 para entrenar y validar, y 173 de 2025 para probar. |
+| **Qué recibe** | Turno del Draft (1 variable), edad (1), posición (5), uso en pretemporada (8) y contexto de esas jugadas, como el marcador (4). |
+| **Cómo se probó** | Compitió con otros siete modelos en las mismas 50 particiones de 2023 y 2024. Se mide con accuracy, el porcentaje de aciertos. Adivinar da 50%. |
+| **Resultado** | 80.6% en validación y 81.5% en 2025 (141 de 173 novatos). En los 149 novatos donde el modelo está seguro, 85.9%. |
+| **Límites** | No ve lesiones ni cambios de plantilla durante la temporada. Indica a quién le darán oportunidad, no quién es mejor jugador. Los resultados de 2025 pueden salir un poco altos, porque esa generación se consultó durante la exploración; la medida más estricta, sin 2025, da 77.1%. |
 
-## Resultados con la generación 2025
+## Modelo 2: velocidad en partido
 
-Los modelos se entrenaron con los novatos de 2023 y 2024. La generación 2025 se usó solo para la prueba final.
-
-| Modelo | Resultado en 2025 |
-|---|---|
-| Consolidación: regresión logística | 81.5% de aciertos con los 173 novatos y 85.9% en los 149 donde el modelo está seguro. AUC de 0.887. |
-| Velocidad en partido: regresión lineal | Error medio de 0.310 yardas por segundo y R² de 0.925. 57 de 61 jugadores (93.4%) quedan a menos de 10% de su velocidad real. |
+| Nombre del modelo | Regresión lineal para predecir la velocidad en partido |
+|:---|:---|
+| **Problemática** | Los equipos de la NFL le dan mucho peso a la carrera de 40 yardas del Combine para elegir jugadores. No se sabe cuánta de esa velocidad aparece después en los partidos ni qué prueba la anticipa mejor en cada posición. |
+| **Solución que plantea** | Predecir la velocidad que el jugador alcanzará en los partidos con su velocidad máxima en el Combine, su peso y su posición. Cada grupo de posición tiene su propia relación entre las dos velocidades. |
+| **Qué predice** | La velocidad típica en partido, en yardas por segundo: la mediana de la velocidad más alta de cada partido. Una yarda por segundo son 3.29 km/h. |
+| **Datos** | NFL Big Data Bowl 2027: 180 jugadores de 2023 y 2024 para entrenar y validar, y 61 de 2025 para probar. |
+| **Qué recibe** | Velocidad máxima del sensor en la carrera de 40 yardas, grupo de posición y peso. |
+| **Cómo se probó** | Con 50 particiones de 2023 y 2024, contra una regla simple y contra otros modelos. Se mide con el error promedio y con el porcentaje de jugadores a menos de 10% de su velocidad real. |
+| **Resultado** | Error de 0.271 yardas por segundo en validación y 0.310 en 2025. En 2025, 57 de 61 jugadores (93.4%) quedan a menos de 10% de su velocidad real; con la regla simple son 91.8%. |
+| **Límites** | Buena parte del acierto viene de la posición: el promedio de cada grupo ya deja a 82.0% de los jugadores a menos de 10%. En la línea ofensiva ninguna prueba del Combine anticipa la velocidad en partido. Los resultados de 2025 pueden salir un poco altos, porque esa generación se consultó durante la exploración. |
 
 ## Archivos
 
