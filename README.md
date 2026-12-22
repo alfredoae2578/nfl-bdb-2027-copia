@@ -39,7 +39,7 @@ Mi parte del proyecto final de Machine Learning del Equipo 7, Samsung Innovation
 | `06_modelo_velocidad_en_partido.ipynb` | Modelo de velocidad en partido |
 | `07_modelo_consolidacion_avanzado.ipynb` | Consolidación con la predicción hecha antes del primer partido de temporada regular |
 | `08_modelos_avanzados.ipynb` | Redes neuronales, TabPFN y otros modelos para las dos preguntas |
-| `docs/` | Documento de alcance, documento de la etiqueta, documento de modelos y experimentos del 17 de diciembre, documento de los modelos finales y notebooks 05 a 08 en PDF |
+| `docs/` | Documento de alcance, documento de la etiqueta, documento de modelos y experimentos del 17 de diciembre, documento de los modelos finales, tabla con todos los experimentos y notebooks 05 a 08 en PDF |
 
 En el notebook 04 la etiqueta todavía se llama "Profesional o no". A partir del notebook 05 se llama Consolidación.
 
